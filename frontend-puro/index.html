@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Escolar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/notifications.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        
+        /* Importação das fontes do Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+        /* Reset Básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Tema Claro - Normal */
+        :root {
+            /* --- TEMA CLARO --- */
+            --fundo-primario: #f4f7f6;
+            --fundo-secundario: #262626; /* Sidebar Cinza-escuro */
+            --texto-primario: #262626;   /* Texto Cinza-escuro */
+            --texto-secundario: #ffffff;
+            --fundo-hover: #f20024;      /* Hover Vermelho */
+            --cor-borda: #929292;        /* Borda Cinza */
+
+            /* Ícones */
+            --icone-ativo: #f20024;
+            --icone-inativo: #929292;
+
+            /* Variável extra para consistência */
+            --brand-primary: #f20024;
+        }
+
+        /* --- TEMA ESCURO --- */
+        /* Ajustado para .dark-mode para bater com seu script.js */
+        body.dark-mode {
+            --fundo-primario: #1c1c1c;   /* Fundo quase preto */
+            --fundo-secundario: #262626; /* Sidebar/Cards Cinza-escuro */
+            --texto-primario: #d4d4d4;   /* Texto Claro */
+            --texto-secundario: #ffffff;
+            --fundo-hover: #f20024;
+            --cor-borda: #404040;
+            
+            --icone-ativo: #ffffff;
+        }
+
+        body {
+            display: flex;
+            background-color: var(--fundo-primario);
+            color: var(--texto-primario);
+            transition: background-color 1s ease, color 1s ease;
+        }
+
+        .menu-lateral {
+
+            width: 250px;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border-top-right-radius: 20px;
+            border-bottom-right-radius: 20px;
+
+            background-color: var(--fundo-secundario);
+            color: var(--texto-secundario);
+
+            transition: width 1s ease, background-color 1s ease;
+
+        }
+
+        .menu-lateral-cabecalho {
+            display: flex;
+            justify-content: flex-end;
+            padding: 10px;
+        }
+
+        .botao-expandir {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--texto-secundario);
+            padding: 10px;
+        }
+
+        .perfil-usuario {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            border-top: 1px solid var(--cor-borda);
+            border-bottom: 1px solid var(--cor-borda);
+        }
+
+        .foto-usuario {
+            width: 40px;
+            height: 60px;
+            border-radius: 20%;
+            margin-right: 15px;
+            transition: margin 1s ease;
+        }
+
+        .nome-usuario {
+            font-weight: bold;
+        }
+
+        .menu-links {
+            list-style: none;
+            flex-grow: 1;
+        }
+
+        .menu-links li a,
+        .secao-logout a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            text-decoration: none;
+            white-space: nowrap;
+
+            color: var(--texto-secundario);
+            transition: background-color 1s; 
+        }
+
+        .menu-links li a:hover {
+            background-color: var(--fundo-hover);
+        }
+
+        .menu-links li a i,
+        .secao-logout a i {
+            font-size: 1.2rem;
+            margin-right: 15px;
+            width: 40px;
+            text-align: center;
+            transition: margin 1s ease;
+        }
+
+        .secao-logout {
+            border-top: 1px solid var(--cor-borda);
+            padding: 10px;
+        }
+
+        .conteudo-principal {
+            flex-grow: 1;
+            padding: 20px;
+            position: relative;
+            transition: background-color 1s ease, color 1s ease;
+        }
+
+        .botao-troca-tema {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            background-color: var(--fundo-hover);
+            border-radius: 20px;
+            padding: 5px;
+        }
+
+        .botao-tema {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 5px 8px;
+            border-radius: 50%;
+            
+            color: var(--icone-inativo);
+            transition: color 1s ease, background-color 1s ease;
+        }
+
+        .botao-tema.ativo{
+            color: var(--icone-ativo);
+            background-color: rgba(0,0,0,0.1);
+        }
+
+        .menu-lateral.encolhido {
+            width: 80px;
+        }
+
+        .menu-lateral.encolhido .texto-link {
+            display: none;
+        }
+
+        .menu-lateral.encolhido .perfil-usuario {
+            justify-content: center;
+        }
+
+        .menu-lateral.encolhido .foto-usuario {
+            margin-right: 0;
+        }
+
+        .menu-lateral.encolhido .menu-links li a i,
+        .menu-lateral.encolhido .secao-logout a i{
+            margin-right: 0;
+        }
+
+        .menu-lateral.encolhido .menu-lateral-cabecalho {
+            justify-content: center;
+        }
+
+        .notifications-container {
+        position: relative;
+        }
+
+        .notification-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 10px;
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        .notification-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: #e74c3c;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .notification-badge.hidden {
+            display: none;
+        }
+
+        .notifications-dropdown {
+            position: absolute;
+            top: calc(100% + 15px);
+            right: 0;
+            width: 380px;
+            max-height: 500px;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .notifications-dropdown.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .notifications-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+        }
+
+        .notifications-header h3 {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .mark-all-read {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 5px;
+            transition: transform 0.2s ease;
+        }
+
+        .mark-all-read:hover {
+            transform: scale(1.1);
+        }
+
+        .notifications-list {
+            max-height: 380px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            display: flex;
+            gap: 12px;
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            position: relative;
+        }
+
+        .notification-item:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .notification-item.unread {
+            background-color: rgba(47, 143, 206, 0.05);
+        }
+
+        .notification-item.unread::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--brand-primary);
+        }
+
+        .notification-icon {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .notification-icon.info {
+            background-color: #3498db;
+        }
+
+        .notification-icon.success {
+            background-color: #27ae60;
+        }
+
+        .notification-icon.warning {
+            background-color: #f39c12;
+        }
+
+        .notification-icon.error {
+            background-color: #e74c3c;
+        }
+
+        .notification-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notification-title {
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .notification-message {
+            font-size: 0.85rem;
+            color: var(--icon-inactive);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .notification-time {
+            font-size: 0.75rem;
+            color: var(--icon-inactive);
+            margin-top: 4px;
+        }
+
+        .notifications-footer {
+            padding: 12px 20px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+        }
+
+        .view-all-link {
+            color: var(--brand-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: color 0.2s ease;
+        }
+
+        .view-all-link:hover {
+            color: var(--brand-secondary);
+            text-decoration: underline;
+        }
+
+        .empty-notifications {
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--icon-inactive);
+        }
+
+        .empty-notifications i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+
+        .empty-notifications p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+        .notifications-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .notifications-list::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        .notifications-list::-webkit-scrollbar-thumb {
+            background: var(--icon-inactive);
+            border-radius: 3px;
+        }
+
+        .notifications-list::-webkit-scrollbar-thumb:hover {
+            background: var(--brand-primary);
+        }
+
+        @media (max-width: 768px) {
+            .notifications-dropdown {
+                width: 320px;
+                right: -10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!--Dependentes do script.js-->
+    <nav class="sidebar">
+        <ul class="nav-links"></ul>
+    </nav>
+
+    <div class="main-wrapper">
+
+        <header class="topbar">
+            
+            <div class="topbar-item">
+                <button class="toggle-btn" id="toggle-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="topbar-item logo-container">
+                <a href="index.html" ><img src="images/Logo Edu Connect.png" alt="Logo Edu Connect" class="logo-img"></a>
+            </div>
+
+            <div class="topbar-spacer"></div> 
+
+            <div class="topbar-item user-profile-topbar">
+                <img src="images/IMG_8792.jpg" alt="Foto do Usuário" class="user-photo-topbar">
+                <span class="user-name-topbar">Gustavo Marmo</span>
+            </div>
+
+            <div class="topbar-item notifications-container">
+                <button class="notification-btn" id="notification-btn">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="notification-badge" id="notification-badge">3</span>
+                </button>
+                
+                <div class="notifications-dropdown" id="notifications-dropdown">
+                    <div class="notifications-header">
+                        <h3>Notificações</h3>
+                        <button class="mark-all-read" id="mark-all-read">
+                            <i class="fa-solid fa-check-double"></i>
+                        </button>
+                    </div>
+                    <div class="notifications-list" id="notifications-list">
+                    </div>
+                    <div class="notifications-footer">
+                        <a href="#" class="view-all-link">Ver todas as notificações</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="topbar-item theme-switcher-topbar" id="theme-switcher">
+                 <button id="theme-sun" class="theme-btn active">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+                <button id="theme-moon" class="theme-btn">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+
+            <div class="topbar-item logout-topbar">
+                <a href="#" id="logout-btn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </a>
+            </div>
+
+        </header>
+
+        <main class="main-content" id="main-content">
+            <div id="page-content"></div>
+        </main>
+
+    </div>
+
+    <script src="js/script.js" type="module"></script>
+</body>
+</html>

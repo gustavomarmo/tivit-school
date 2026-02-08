@@ -1,0 +1,63 @@
+<h1>Registrar Notas</h1>
+
+<div class="dashboard-widget">
+    <div class="filter-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; align-items: end;">
+        
+        <div class="form-group">
+            <label for="select-turma">Selecione a Turma:</label>
+            <select id="select-turma">
+                <option value="">Carregando...</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="select-materia">Selecione a Matéria:</label>
+            <select id="select-materia">
+                <option value="">Carregando...</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="select-bimestre">Bimestre:</label>
+            <select id="select-bimestre">
+                <option value="1">1º Bimestre</option>
+                <option value="2">2º Bimestre</option>
+            </select>
+        </div>
+
+        <button id="btn-buscar-notas" class="btn-primary" style="height: 48px; margin-bottom: 0;">
+            <i class="fa-solid fa-magnifying-glass"></i> Buscar Alunos
+        </button>
+    </div>
+</div>
+
+<div id="notas-container" style="display: none; margin-top: 20px;">
+    <div class="dashboard-widget">
+        <h3 id="titulo-tabela-notas" style="margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+            Lançamento de Notas
+        </h3>
+        
+        <form id="form-lancar-notas">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Matrícula</th>
+                        <th>Aluno</th>
+                        <th style="width: 100px;">Nota N1</th>
+                        <th style="width: 100px;">Nota N2</th>
+                        <th style="width: 100px;">Atividade</th>
+                        <th style="width: 100px;">Média</th>
+                    </tr>
+                </thead>
+                <tbody id="tabela-notas-body">
+                    </tbody>
+            </table>
+
+            <div class="form-actions" style="margin-top: 20px;">
+                <button type="submit" class="btn-primary">
+                    <i class="fa-solid fa-save"></i> Salvar Notas
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

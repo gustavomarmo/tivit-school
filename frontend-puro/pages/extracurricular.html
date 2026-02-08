@@ -1,0 +1,74 @@
+<div class="materias-container">
+    <aside class="materias-sidebar">
+        <h3 class="sidebar-title">Extracurricular</h3>
+        <ul id="lista-disciplinas" class="disciplinas-nav">
+            </ul>
+    </aside>
+
+    <section class="materias-content">
+        <header class="content-header">
+            <h2 id="disciplina-titulo">Selecione uma atividade</h2>
+            
+            <div id="teacher-actions" class="teacher-controls" style="display: none;">
+                <button class="btn-secondary" id="btn-novo-topico">
+                    <i class="fa-solid fa-folder-plus"></i> Novo Tópico
+                </button>
+                <button class="btn-primary" id="btn-novo-material">
+                    <i class="fa-solid fa-file-circle-plus"></i> Adicionar Material
+                </button>
+            </div>
+        </header>
+
+        <div id="conteudo-modulos" class="modules-list">
+            </div>
+    </section>
+</div>
+
+<div class="modal-overlay" id="upload-modal">
+    <div class="event-modal">
+        <h3>Enviar Atividade</h3>
+        <p>Atividade: <strong id="upload-task-name">--</strong></p>
+        <form id="form-upload-atividade">
+            <label for="file-upload">Selecione o arquivo:</label>
+            <input type="file" id="file-upload" required>
+            <div class="modal-buttons">
+                <button type="button" onclick="document.getElementById('upload-modal').style.display='none'">Cancelar</button>
+                <button type="submit" class="btn-primary">Enviar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="view-resource-modal">
+    <div class="event-modal resource-modal">
+        <h3 id="resource-modal-title">Recurso</h3>
+        
+        <div class="resource-modal-content">
+            <p><strong>Nome:</strong> <span id="resource-modal-name">--</span></p>
+            <p><strong>Descrição:</strong> <span id="resource-modal-desc">--</span></p>
+            
+            <div id="resource-link-section" style="margin-top: 20px;">
+                <p><strong>Link:</strong></p>
+                <a id="resource-modal-link" href="#" target="_blank" 
+                   style="color: var(--brand-primary); word-break: break-all;">
+                </a>
+            </div>
+            
+            <div id="resource-upload-section" style="margin-top: 20px; display: none;">
+                <form id="form-upload-from-modal">
+                    <label for="file-upload-modal"><strong>Enviar sua resolução:</strong></label>
+                    <input type="file" id="file-upload-modal" style="margin-top: 10px;">
+                    <input type="hidden" id="assignment-id-modal">
+                </form>
+            </div>
+        </div>
+
+        <div class="modal-buttons" style="margin-top: 25px;">
+            <button type="button" id="close-resource-modal">Fechar</button>
+            <button type="submit" id="submit-upload-modal" class="btn-primary" 
+                    style="display: none;">
+                Enviar Arquivo
+            </button>
+        </div>
+    </div>
+</div>
