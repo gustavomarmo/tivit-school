@@ -1,0 +1,152 @@
+<div class="materias-container">
+    <aside class="materias-sidebar">
+        <h3 class="sidebar-title">Minhas Turmas</h3>
+        <ul id="lista-disciplinas" class="disciplinas-nav">
+            </ul>
+    </aside>
+
+    <section class="materias-content">
+        <header class="content-header">
+            <h2 id="disciplina-titulo">Selecione uma matéria</h2>
+            
+            <div id="teacher-actions" class="teacher-controls" style="display: none;">
+                <button class="btn-secondary" id="btn-novo-topico">
+                    <i class="fa-solid fa-folder-plus"></i> Novo Tópico
+                </button>
+                <button class="btn-primary" id="btn-novo-material">
+                    <i class="fa-solid fa-file-circle-plus"></i> Adicionar Material
+                </button>
+            </div>
+        </header>
+
+        <div id="conteudo-modulos" class="modules-list">
+            </div>
+    </section>
+</div>
+
+<div class="modal-overlay" id="upload-modal">
+    <div class="event-modal">
+        <h3>Enviar Atividade</h3>
+        <p>Atividade: <strong id="upload-task-name">--</strong></p>
+        <form id="form-upload-atividade">
+            <label for="file-upload">Selecione o arquivo:</label>
+            <input type="file" id="file-upload" required>
+            <div class="modal-buttons">
+                <button type="button" onclick="document.getElementById('upload-modal').style.display='none'">Cancelar</button>
+                <button type="submit" class="btn-primary">Enviar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="view-resource-modal">
+    <div class="event-modal resource-modal">
+        <h3 id="resource-modal-title">Recurso</h3>
+        
+        <div class="resource-modal-content">
+            <p><strong>Nome:</strong> <span id="resource-modal-name">--</span></p>
+            <p><strong>Descrição:</strong> <span id="resource-modal-desc">--</span></p>
+            
+            <div id="resource-link-section" style="margin-top: 20px;">
+                <p><strong>Link:</strong></p>
+                <a id="resource-modal-link" href="#" target="_blank" 
+                   style="color: var(--brand-primary); word-break: break-all;">
+                </a>
+            </div>
+            
+            <div id="resource-upload-section" style="margin-top: 20px; display: none;">
+                <form id="form-upload-from-modal">
+                    <label for="file-upload-modal"><strong>Enviar sua resolução:</strong></label>
+                    <input type="file" id="file-upload-modal" style="margin-top: 10px;">
+                    <input type="hidden" id="assignment-id-modal">
+                </form>
+            </div>
+        </div>
+
+        <div class="modal-buttons" style="margin-top: 25px;">
+            <button type="button" id="close-resource-modal">Fechar</button>
+            <button type="button" id="submit-upload-modal" class="btn-primary" 
+                    style="display: none;">
+                Enviar Arquivo
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="new-topic-modal">
+    <div class="event-modal">
+        <h3>Criar Novo Tópico</h3>
+        <form id="form-new-topic">
+            <label for="new-topic-title">Título do Tópico:</label>
+            <input type="text" id="new-topic-title" placeholder="Ex: Introdução à Álgebra" required>
+            <div class="modal-buttons">
+                <button type="button" id="close-topic-modal">Cancelar</button>
+                <button type="submit" class="btn-primary">Criar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="new-material-modal">
+    <div class="event-modal">
+        <h3>Adicionar Material</h3>
+        <form id="form-new-material">
+            
+            <label for="material-target-topic">Selecione o Tópico:</label>
+            <select id="material-target-topic" required style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 4px; border: 1px solid var(--border-color);">
+                </select>
+
+            <label for="material-type">Tipo:</label>
+            <select id="material-type" required style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 4px; border: 1px solid var(--border-color);">
+                <option value="file">Arquivo (PDF/Doc)</option>
+                <option value="link">Vídeo/Link</option>
+                <option value="assignment">Atividade/Tarefa</option>
+            </select>
+
+            <label for="material-title">Título:</label>
+            <input type="text" id="material-title" placeholder="Ex: Slide da Aula 01" required>
+
+            <label for="material-desc">Descrição:</label>
+            <input type="text" id="material-desc" placeholder="Ex: Ler páginas 10 a 20">
+
+            <label for="material-url">Link ou Nome do Arquivo:</label>
+            <input type="text" id="material-url" placeholder="https://... ou arquivo.pdf" required>
+
+            <div class="modal-buttons">
+                <button type="button" id="close-material-modal">Cancelar</button>
+                <button type="submit" class="btn-primary">Adicionar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="modal-overlay" id="edit-material-modal">
+    <div class="event-modal">
+        <h3>Editar Material</h3>
+        <form id="form-edit-material">
+            <input type="hidden" id="edit-material-id">
+            <input type="hidden" id="edit-material-topic-id">
+
+            <label for="edit-material-type">Tipo:</label>
+            <select id="edit-material-type" required style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 4px; border: 1px solid var(--border-color);">
+                <option value="file">Arquivo (PDF/Doc)</option>
+                <option value="link">Vídeo/Link</option>
+                <option value="assignment">Atividade/Tarefa</option>
+            </select>
+
+            <label for="edit-material-title">Título:</label>
+            <input type="text" id="edit-material-title" placeholder="Ex: Slide da Aula 01" required>
+
+            <label for="edit-material-desc">Descrição:</label>
+            <input type="text" id="edit-material-desc" placeholder="Ex: Ler páginas 10 a 20">
+
+            <label for="edit-material-url">Link ou Nome do Arquivo:</label>
+            <input type="text" id="edit-material-url" placeholder="https://... ou arquivo.pdf" required>
+
+            <div class="modal-buttons">
+                <button type="button" id="close-edit-material-modal">Cancelar</button>
+                <button type="submit" class="btn-primary">Salvar Alterações</button>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redefinir Senha - Edu Connect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+
+        :root {
+            /* Mêmesmo esquema de cores do login.html */
+            --brand-primary: #0f5a91;
+            --brand-secondary: #2f8fce;
+            --brand-text: #ffffff;
+
+            --bg-primary: #f4f7f6;
+            --text-primary: #333;
+            --border-color: #ccc;
+            --input-bg: #ffffff;
+            --icon-inactive: #a0a0a0;
+            --icon-active: #2c3e50;
+            --error-color: #e74c3c;
+
+            --bg-secondary: var(--brand-primary);
+            --bg-hover: var(--brand-secondary);
+            --link-color: var(--brand-primary);
+            --success-color: var(--brand-primary);
+            --success-hover: var(--brand-secondary);
+            --button-text-color: var(--brand-text);
+        }
+        
+        body.dark-mode {
+            --bg-primary: #1e1e1e;
+            --text-primary: #d4d4d4;
+            --border-color: #555;
+            --input-bg: #2a2a2a;
+            --icon-active: #ffffff;
+            --error-color: #e74c3c;
+        }
+
+        body {
+            font-family: 'Roboto Slab', serif;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            margin: 0;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            position: relative; 
+        }
+
+        .login-container {
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            background: var(--bg-primary);
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .login-logo {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .form-group input[type="email"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            background-color: var(--input-bg);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: var(--success-color);
+            color: var(--button-text-color);
+            font-weight: bold;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover { 
+            background-color: var(--success-hover);
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 20px;
+            color: var(--link-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .description-text {
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .theme-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            background-color: var(--success-color);
+            border-radius: 20px;
+            padding: 5px;
+            z-index: 10;
+        }
+        .theme-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 5px 8px;
+            border-radius: 50%;
+            color: var(--icon-inactive); 
+            transition: color 0.3s ease, background-color 0.3s ease;
+        }
+        .theme-btn.active {
+            color: var(--icon-active); 
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+        body.dark-mode .theme-btn.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 500px) {
+            .login-container { padding: 30px 20px; width: 90%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="theme-switcher">
+        <button id="theme-sun" class="theme-btn"> <i class="fa-solid fa-sun"></i> </button>
+        <button id="theme-moon" class="theme-btn"> <i class="fa-solid fa-moon"></i> </button>
+    </div>
+
+    <div class="login-container">
+        <img src="../images/Logo Edu Connect.png" alt="Logo Edu Connect" class="login-logo">
+        
+        <h2>Recuperar Senha</h2>
+        <p class="description-text">
+            Digite o e-mail associado à sua conta e enviaremos um código de verificação.
+        </p>
+
+        <form id="forgot-form">
+            <div class="form-group">
+                <label for="recovery-email">Email</label>
+                <input type="email" id="recovery-email" required placeholder="seuemail@exemplo.com">
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <i class="fa-solid fa-paper-plane"></i> Enviar Código
+            </button>
+        </form>
+
+        <a href="../login.html" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Voltar para Login
+        </a>
+    </div>
+
+    <script src="../js/redefinir-senha.js"></script>
+</body>
+</html>

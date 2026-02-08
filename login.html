@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Edu Connect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+        :root {
+            /* Cores da Marca */
+            --brand-primary: #f20024;
+            --brand-secondary: #d1001f;
+            --brand-text: #ffffff;
+
+            /* TEMA CLARO */
+            --bg-primary: #f4f7f6;
+            --text-primary: #262626;     /* Cinza-escuro */
+            --border-color: #929292;     /* Cinza */
+            --input-bg: #ffffff;
+            --icon-inactive: #929292;
+            
+            /* Mapeamentos */
+            --bg-secondary: #262626;     /* Botão role inativo ou container */
+            --success-color: #f20024;    /* Botão Entrar */
+            --success-hover: #d1001f;
+            --link-color: #f20024;
+        }
+
+        /* TEMA ESCURO */
+        body.dark-mode {
+            --bg-primary: #262626;       /* Fundo total Cinza-escuro */
+            --text-primary: #f4f7f6;     /* Texto claro */
+            --border-color: #555;
+            --input-bg: #1c1c1c;         /* Input mais escuro que o fundo */
+            
+            /* Ajuste do botão de role no modo escuro */
+            --bg-secondary: #f20024;     /* Destaque ativo */
+        }
+
+        /* Estilos da Página de Login */
+        body {
+            font-family: 'Montserrat', serif;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            margin: 0;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            position: relative; 
+        }
+        .login-container {
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            background: var(--bg-primary);
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 1px solid var(--border-color);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .login-logo {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+        .form-group input[type="email"],
+        .form-group input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            background-color: var(--input-bg);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+        }
+        .forgot-password {
+            display: block;
+            text-align: right;
+            margin-top: -10px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: var(--link-color);
+            text-decoration: none;
+        }
+        .forgot-password:hover { 
+            text-decoration: underline;
+        }
+        .role-selector { 
+            margin-bottom: 25px; text-align: left; 
+        }
+        .role-selector label { 
+            display: block; margin-bottom: 10px; font-weight: bold; color: var(--text-primary);
+        }
+        .role-buttons { 
+            display: flex; justify-content: space-between; gap: 10px; 
+        }
+        .role-btn {
+            flex: 1;
+            padding: 10px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: transparent;
+            color: var(--text-primary);
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .role-btn:hover { 
+            background-color: rgba(0,0,0,0.05); 
+        }
+
+        body.dark-mode .role-btn:hover { 
+            background-color: rgba(255,255,255,0.05); 
+        }
+
+        .role-btn.active {
+            background-color: var(--bg-secondary);
+            color: var(--button-text-color);
+            border-color: var(--bg-secondary);
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.9rem;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            min-height: 1.2em;
+            text-align: left;
+            display: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: var(--success-color);
+            color: var(--button-text-color);
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .submit-btn:hover { 
+            background-color: var(--success-hover);
+        }
+
+        .theme-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            background-color: var(--success-color);
+            border-radius: 20px;
+            padding: 5px;
+            z-index: 10;
+        }
+        .theme-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 5px 8px;
+            border-radius: 50%;
+            color: var(--icon-inactive); 
+            transition: color 0.3s ease, background-color 0.3s ease;
+        }
+        .theme-btn.active {
+            color: var(--icon-active); 
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+        body.dark-mode .theme-btn.active {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        /* Media Queries */
+        @media (max-width: 500px) {
+            .login-container {
+                padding: 30px 20px; 
+                width: 90%; 
+            }
+
+            .login-container h1 {
+                font-size: 1.8rem;
+            }
+            .role-buttons {
+                flex-direction: column; 
+            }
+            .role-btn {
+                font-size: 1rem; 
+            }
+        }
+
+        @media (max-width: 400px) {
+            .theme-switcher {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="theme-switcher">
+        <button id="theme-sun" class="theme-btn"> <i class="fa-solid fa-sun"></i>
+        </button>
+        <button id="theme-moon" class="theme-btn">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+
+    <div class="login-container">
+        <img src="images/Logo Edu Connect.png" alt="Logo Edu Connect" class="login-logo">
+        <form id="login-form">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required placeholder="seuemail@exemplo.com">
+            </div>
+            <div class="form-group">
+                <label for="password">Senha</label>
+                <input type="password" id="password" required placeholder="********">
+            </div>
+            <a href="pages/redefinir-senha.html" class="forgot-password">Esqueci minha senha</a>
+            <div class="role-selector">
+                <label>Eu sou:</label>
+                <div class="role-buttons">
+                    <button type="button" class="role-btn" data-role="aluno"> <i class="fa-solid fa-person"></i> Aluno </button>
+                    <button type="button" class="role-btn" data-role="professor"> <i class="fa-solid fa-person-chalkboard"></i> Professor </button>
+                    <button type="button" class="role-btn" data-role="coordenador"> <i class="fa-solid fa-user-gear"></i> Coord. </button>
+                </div>
+            </div>
+            <div class="error-message" id="error-message"></div>
+            <button type="submit" class="submit-btn">Entrar</button>
+            <div style="margin-top: 20px; font-size: 0.9rem;">
+                Ainda não é aluno? 
+                <a href="pages/matricula.html" style="color: var(--link-color); font-weight: bold; text-decoration: none;">
+                    Matricule-se
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>
